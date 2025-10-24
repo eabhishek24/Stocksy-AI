@@ -9,10 +9,8 @@ import Footer from '../Footer';
 function SupportPage() {
     return ( 
         <>
-           <NavBar />
            <Hero />
            <CreateTickets />
-           <Footer />
         </>
      );
 }
