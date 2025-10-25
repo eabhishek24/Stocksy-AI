@@ -35,6 +35,11 @@ function NavBar() {
                     </Link>
                 </li>
                 <li className="nav-item">
+                    <Link className="nav-link active" aria-current="page" to="/pricing">
+                    Pricing
+                    </Link>
+                </li>
+                <li className="nav-item">
                     <Link className="nav-link active" aria-current="page" to="/product">
                     Product
                     </Link>
