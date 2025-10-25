@@ -43,6 +43,11 @@ function Universe() {
                     <p className='text-muted'>Insurance</p>
                 </div>
             </div>
+            
+            <div className='row text-center'>
+                <button className="p-2 btn btn-primary fs-5" style={{width:"20%",margin:"0 auto"}}>SignUp Now</button>
+            </div>
+
         </div>
      );
 }
