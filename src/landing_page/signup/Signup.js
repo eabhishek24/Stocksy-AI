@@ -32,7 +32,7 @@ const Signup = () => {
     e.preventDefault();
     try {
       const { data } = await axios.post(
-        "http://localhost:3002/signup",
+        `${process.env.REACT_APP_BACKEND_URL}/signup`,
         {
           ...inputValue,
         },
@@ -44,18 +44,21 @@ const Signup = () => {
         setTimeout(() => {
           navigate("/");
         }, 1000);
-      } else {
-        handleError(message);
-      }
-    } catch (error) {
-      console.log(error);
-    }
-    setInputValue({
+
+        setInputValue({
       ...inputValue,
       email: "",
       password: "",
       username: "",
-    });
+      });
+
+      } else {
+        handleError(message);
+      }
+    } catch (error) {
+      //console.log(error);
+      handleError("An error occurred during signup. Please try again.")
+    }
   };
 
   return (
@@ -73,7 +76,7 @@ const Signup = () => {
           />
         </div>
         <div>
-          <label htmlFor="email">Username</label>
+          <label htmlFor="username">Username</label>
           <input
             type="text"
             name="username"

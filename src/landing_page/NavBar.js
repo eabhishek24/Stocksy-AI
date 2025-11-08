@@ -1,5 +1,5 @@
 import React from 'react';
-import {Link} from 'react-router-dom';
+import {NavLink,Link} from 'react-router-dom';
 
 function NavBar() {
   return (
@@ -25,34 +25,34 @@ function NavBar() {
             <form className="d-flex" role="search">
                <ul className="navbar-nav me-auto mb-2 mb-lg-0">
                 <li className="nav-item">
-                    <Link className="nav-link active" aria-current="page" to="/signup">
+                    <NavLink className="nav-link active" aria-current="page" to="/signup">
                     Sign Up
-                    </Link>
+                    </NavLink>
                 </li>
                 <li className="nav-item">
-                    <Link className="nav-link active" aria-current="page" to="/login">
+                    <NavLink className="nav-link active" aria-current="page" to="/login">
                     Login
-                    </Link>
+                    </NavLink>
                 </li>
                 <li className="nav-item">
-                    <Link className="nav-link active" aria-current="page" to="/about">
+                    <NavLink className="nav-link active" aria-current="page" to="/about">
                     About
-                    </Link>
+                    </NavLink>
                 </li>
                 <li className="nav-item">
-                    <Link className="nav-link active" aria-current="page" to="/pricing">
+                    <NavLink className="nav-link active" aria-current="page" to="/pricing">
                     Pricing
-                    </Link>
+                    </NavLink>
                 </li>
                 <li className="nav-item">
-                    <Link className="nav-link active" aria-current="page" to="/product">
+                    <NavLink className="nav-link active" aria-current="page" to="/product">
                     Product
-                    </Link>
+                    </NavLink>
                 </li>
                 <li className="nav-item">
-                    <Link className="nav-link active" aria-current="page" to="/support">
+                    <NavLink className="nav-link active" aria-current="page" to="/support">
                     Support
-                    </Link>
+                    </NavLink>
                 </li>
              </ul>
             </form>

@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
 import { ToastContainer, toast } from "react-toastify";
 
+
 const Login = () => {
   const navigate = useNavigate();
   const [inputValue, setInputValue] = useState({
@@ -31,25 +32,26 @@ const Login = () => {
     e.preventDefault();
     try {
       const { data } = await axios.post(
-        "http://localhost:3002/login",
+        `${process.env.REACT_APP_BACKEND_URL}/login`,
         {
           ...inputValue,
         },
         { withCredentials: true }
       );
-      console.log(data);
+      //console.log(data);
       const { success, message } = data;
       if (success) {
       handleSuccess(message);
       setTimeout(() => {
-      window.location.href = "http://localhost:3001"; // dashboard app
+      window.location.href = process.env.REACT_APP_DASHBOARD_URL || "http://localhost:3001"; // dashboard app
        }, 1000);
       }
   else {
         handleError(message);
       }
     } catch (error) {
-      console.log(error);
+      //console.log(error);
+      handleError("An error occurred. Please try again.");
     }
     setInputValue({
       ...inputValue,
