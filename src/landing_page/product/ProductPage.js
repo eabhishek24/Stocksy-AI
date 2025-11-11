@@ -26,7 +26,7 @@ function ProductPage() {
             <RightSection
             imageURL="/media/images/console.png"
             productName="Console"
-            productDescription="The central dashboard for your Zerodha account. Gain insights into your trades and investments with in-depth reports and visualisations."
+            productDescription="The central dashboard for your Stocksy account. Gain insights into your trades and investments with in-depth reports and visualisations."
             linkUrl = {voiceUrl}   
             />
 

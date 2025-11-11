@@ -2,7 +2,11 @@ import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
 import { ToastContainer, toast } from "react-toastify";
-
+import { motion } from "framer-motion";
+import { FiMail, FiLock, FiArrowRight } from "react-icons/fi";
+import Input from "../../components/ui/Input";
+import Button from "../../components/ui/Button";
+import Card from "../../components/ui/Card";
 
 const Login = () => {
   const navigate = useNavigate();
@@ -10,7 +14,9 @@ const Login = () => {
     email: "",
     password: "",
   });
+  const [isLoading, setIsLoading] = useState(false);
   const { email, password } = inputValue;
+
   const handleOnChange = (e) => {
     const { name, value } = e.target;
     setInputValue({
@@ -21,15 +27,18 @@ const Login = () => {
 
   const handleError = (err) =>
     toast.error(err, {
-      position: "bottom-left",
+      position: "top-right",
+      theme: "dark",
     });
   const handleSuccess = (msg) =>
     toast.success(msg, {
-      position: "bottom-left",
+      position: "top-right",
+      theme: "dark",
     });
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setIsLoading(true);
     try {
       const { data } = await axios.post(
         `${process.env.REACT_APP_BACKEND_URL}/login`,
@@ -38,57 +47,99 @@ const Login = () => {
         },
         { withCredentials: true }
       );
-      //console.log(data);
       const { success, message } = data;
       if (success) {
-      handleSuccess(message);
-      setTimeout(() => {
-      window.location.href = process.env.REACT_APP_DASHBOARD_URL || "http://localhost:3001"; // dashboard app
-       }, 1000);
-      }
-  else {
+        handleSuccess(message);
+        setTimeout(() => {
+          window.location.href = process.env.REACT_APP_DASHBOARD_URL || "http://localhost:3001";
+        }, 1000);
+      } else {
         handleError(message);
       }
     } catch (error) {
-      //console.log(error);
       handleError("An error occurred. Please try again.");
+    } finally {
+      setIsLoading(false);
+      setInputValue({
+        email: "",
+        password: "",
+      });
     }
-    setInputValue({
-      ...inputValue,
-      email: "",
-      password: "",
-    });
   };
 
   return (
-    <div className="form_container">
-      <h2>Login Account</h2>
-      <form onSubmit={handleSubmit}>
-        <div>
-          <label htmlFor="email">Email</label>
-          <input
-            type="email"
-            name="email"
-            value={email}
-            placeholder="Enter your email"
-            onChange={handleOnChange}
-          />
-        </div>
-        <div>
-          <label htmlFor="password">Password</label>
-          <input
-            type="password"
-            name="password"
-            value={password}
-            placeholder="Enter your password"
-            onChange={handleOnChange}
-          />
-        </div>
-        <button type="submit">Submit</button>
-        <span>
-          Already have an account? <Link to={"/signup"}>Signup</Link>
-        </span>
-      </form>
+    <div className="min-h-screen flex items-center justify-center section-container bg-gradient-to-br from-dark-900 via-dark-800 to-dark-900">
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(139,92,246,0.1),transparent_50%)]" />
+      
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6 }}
+        className="w-full max-w-md relative z-10"
+      >
+        <Card className="p-8 md:p-10">
+          <motion.div
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2 }}
+            className="text-center mb-8"
+          >
+            <h2 className="text-3xl md:text-4xl font-display font-bold mb-2 gradient-text">
+              Welcome Back
+            </h2>
+            <p className="text-dark-400">Login to your Stocksy account</p>
+          </motion.div>
+
+          <form onSubmit={handleSubmit} className="space-y-6">
+            <Input
+              label="Email"
+              type="email"
+              name="email"
+              value={email}
+              onChange={handleOnChange}
+              placeholder="Enter your email"
+              required
+            />
+
+            <Input
+              label="Password"
+              type="password"
+              name="password"
+              value={password}
+              onChange={handleOnChange}
+              placeholder="Enter your password"
+              required
+            />
+
+            <Button
+              type="submit"
+              variant="primary"
+              disabled={isLoading}
+              className="w-full"
+            >
+              {isLoading ? "Logging in..." : "Login"}
+              <FiArrowRight className="inline-block ml-2" />
+            </Button>
+          </form>
+
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.4 }}
+            className="mt-6 text-center text-sm"
+          >
+            <p className="text-dark-400">
+              Don't have an account?{" "}
+              <Link
+                to="/signup"
+                className="text-accent-400 hover:text-accent-300 font-semibold transition-colors"
+              >
+                Sign up
+              </Link>
+            </p>
+          </motion.div>
+        </Card>
+      </motion.div>
       <ToastContainer />
     </div>
   );

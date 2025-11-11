@@ -23,17 +23,19 @@ root.render(
   <BrowserRouter>
   <CookiesProvider> 
     <Navbar />
-      <Routes>
-        <Route path = "/" element={<HomePage />}></Route>
-        <Route path = "/signUp" element={<SignUp />}></Route>
-        <Route path = "/about" element={<About />}></Route>
-        <Route path = "/product" element={<Product />}></Route>
-        <Route path = "/pricing" element={<Pricing />}></Route>
-        <Route path = "/support" element={<Support />}></Route>
-        <Route path = "/login" element={<Login />}></Route>
+      <main>
+        <Routes>
+          <Route path = "/" element={<HomePage />}></Route>
+          <Route path = "/signUp" element={<SignUp />}></Route>
+          <Route path = "/about" element={<About />}></Route>
+          <Route path = "/product" element={<Product />}></Route>
+          <Route path = "/pricing" element={<Pricing />}></Route>
+          <Route path = "/support" element={<Support />}></Route>
+          <Route path = "/login" element={<Login />}></Route>
 
-        <Route path = "*" element={<NotFound />}></Route>
-      </Routes>
+          <Route path = "*" element={<NotFound />}></Route>
+        </Routes>
+      </main>
     <Footer/>
   </CookiesProvider> 
   </BrowserRouter>
