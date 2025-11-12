@@ -67,80 +67,106 @@ const Login = () => {
     }
   };
 
+  const videoSrc = "/media/stocksy-bg.mp4";
+  const videoPoster = "/media/stocksy-bg.jpg";
+
   return (
-    <div className="min-h-screen flex items-center justify-center section-container bg-gradient-to-br from-dark-900 via-dark-800 to-dark-900">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(139,92,246,0.1),transparent_50%)]" />
-      
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-        className="w-full max-w-md relative z-10"
-      >
-        <Card className="p-8 md:p-10">
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
-            className="text-center mb-8"
-          >
-            <h2 className="text-3xl md:text-4xl font-display font-bold mb-2 gradient-text">
-              Welcome Back
-            </h2>
-            <p className="text-dark-400">Login to your Stocksy account</p>
-          </motion.div>
+    <div className="flex min-h-screen flex-col bg-gradient-to-br from-dark-900 via-dark-900 to-black text-white md:flex-row">
+      <div className="relative order-1 h-64 w-full overflow-hidden md:order-2 md:h-auto md:w-1/2">
+        <video
+          className="absolute inset-0 h-full w-full object-cover"
+          src={videoSrc}
+          poster={videoPoster}
+          autoPlay
+          muted
+          loop
+          playsInline
+        />
+        <div className="absolute inset-0 bg-[rgba(18,12,27,0.75)]" />
+        <div className="absolute inset-0 bg-gradient-to-br from-purple-900/40 via-transparent to-blue-900/30" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_10%_20%,rgba(236,72,153,0.25),transparent_45%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_80%,rgba(59,130,246,0.2),transparent_50%)]" />
+      </div>
 
-          <form onSubmit={handleSubmit} className="space-y-6">
-            <Input
-              label="Email"
-              type="email"
-              name="email"
-              value={email}
-              onChange={handleOnChange}
-              placeholder="Enter your email"
-              required
-            />
-
-            <Input
-              label="Password"
-              type="password"
-              name="password"
-              value={password}
-              onChange={handleOnChange}
-              placeholder="Enter your password"
-              required
-            />
-
-            <Button
-              type="submit"
-              variant="primary"
-              disabled={isLoading}
-              className="w-full"
+      <div className="relative order-2 flex w-full items-center justify-center px-6 py-12 md:order-1 md:w-1/2 md:px-12 lg:px-16">
+        <div className="pointer-events-none absolute inset-y-0 right-[-1px] w-24 bg-gradient-to-r from-[#38235c]/90 via-[#38235c]/60 to-transparent md:w-32 lg:w-40" />
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="w-full max-w-md"
+        >
+          <Card className="relative overflow-hidden border border-white/10 bg-white/10 p-8 backdrop-blur-2xl shadow-[0_25px_60px_rgba(0,0,0,0.45)] md:p-10">
+            <div className="absolute inset-0 bg-gradient-to-br from-white/10 via-transparent to-white/5 opacity-50" />
+            <motion.div
+              initial={{ opacity: 0, y: -20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.2 }}
+              className="relative mb-8 text-center"
             >
-              {isLoading ? "Logging in..." : "Login"}
-              <FiArrowRight className="inline-block ml-2" />
-            </Button>
-          </form>
+              <p className="text-xs uppercase tracking-[0.25em] text-white/60">
+                Welcome Back to
+              </p>
+              <h2 className="mt-2 text-3xl font-extrabold md:text-4xl bg-gradient-to-r from-pink-400 via-purple-400 to-blue-400 bg-clip-text text-transparent">
+                Stocksy AI
+              </h2>
+              <p className="mt-3 text-sm text-white/70">
+                Sign in to continue your AI-powered trading journey.
+              </p>
+            </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.4 }}
-            className="mt-6 text-center text-sm"
-          >
-            <p className="text-dark-400">
-              Don't have an account?{" "}
-              <Link
-                to="/signup"
-                className="text-accent-400 hover:text-accent-300 font-semibold transition-colors"
+            <form onSubmit={handleSubmit} className="relative space-y-6">
+              <Input
+                label="Email"
+                type="email"
+                name="email"
+                value={email}
+                onChange={handleOnChange}
+                placeholder="Enter your email"
+                required
+              />
+
+              <Input
+                label="Password"
+                type="password"
+                name="password"
+                value={password}
+                onChange={handleOnChange}
+                placeholder="Enter your password"
+                required
+              />
+
+              <Button
+                type="submit"
+                variant="primary"
+                disabled={isLoading}
+                className="w-full bg-gradient-to-r from-purple-500 via-pink-500 to-blue-500 text-white shadow-lg shadow-purple-500/30 transition-shadow hover:shadow-purple-500/50"
               >
-                Sign up
-              </Link>
-            </p>
-          </motion.div>
-        </Card>
-      </motion.div>
-      <ToastContainer />
+                {isLoading ? "Logging in..." : "Login"}
+                <FiArrowRight className="ml-2 inline-block" />
+              </Button>
+            </form>
+
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.4 }}
+              className="relative mt-8 text-center text-sm text-white/70"
+            >
+              <p>
+                New to Stocksy AI?{" "}
+                <Link
+                  to="/signup"
+                  className="font-semibold text-pink-300 transition-colors hover:text-pink-200"
+                >
+                  Create an account
+                </Link>
+              </p>
+            </motion.div>
+          </Card>
+        </motion.div>
+      </div>
+      <ToastContainer theme="dark" />
     </div>
   );
 };
