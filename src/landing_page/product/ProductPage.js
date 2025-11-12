@@ -25,8 +25,8 @@ function ProductPage() {
 
             <RightSection
             imageURL="/media/images/console.png"
-            productName="Console"
-            productDescription="The central dashboard for your Stocksy account. Gain insights into your trades and investments with in-depth reports and visualisations."
+            productName="Voice-Assistant"
+            productDescription="Stocksy AI’s built-in voice assistant helps you track investments, analyze markets, and access insights — all through natural voice interaction."
             linkUrl = {voiceUrl}   
             />
 

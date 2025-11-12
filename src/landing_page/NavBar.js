@@ -51,14 +51,15 @@ function NavBar() {
               whileTap={{ scale: 0.95 }}
               className="relative flex items-center"
             >
-              <span className="text-lg md:text-xl font-display font-bold tracking-tight leading-none select-none whitespace-nowrap">
+              <span className="text-2xl md:text-3xl font-display font-extrabold tracking-tight leading-none select-none whitespace-nowrap">
                 <span className="bg-gradient-to-r from-purple-400 via-pink-400 to-purple-500 bg-clip-text text-transparent">
-                  Stocks
+                  Stock
                 </span>
                 <span className="bg-gradient-to-r from-blue-400 via-cyan-400 to-blue-500 bg-clip-text text-transparent">
-                  sy
+                  sy AI
                 </span>
               </span>
+
 
               {/* Subtle glow effect on hover */}
               <motion.div

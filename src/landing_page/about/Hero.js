@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { FaTwitter, FaInstagram, FaLinkedin } from 'react-icons/fa';
+import { FaInstagram, FaGithub } from 'react-icons/fa';
+import { FaXTwitter } from 'react-icons/fa6';
 import Card from '../../components/ui/Card';
 
 function Hero() {
@@ -24,9 +25,21 @@ function Hero() {
     };
 
     const socialLinks = [
-        { icon: FaTwitter, href: '#', label: 'X' },
-        { icon: FaInstagram, href: '#', label: 'Instagram' },
-        { icon: FaLinkedin, href: '#', label: 'LinkedIn' },
+        {
+            href: "https://github.com/eabhishek24",
+            label: "GitHub",
+            icon: FaGithub,
+        },
+        {
+            href: "https://www.instagram.com/isabhishekk_/",
+            label: "Instagram",
+            icon: FaInstagram,
+        },
+        {
+            href: "https://x.com/abhishekdu24",
+            label: "X (Twitter)",
+            icon: FaXTwitter,
+        },
     ];
 
     return (
@@ -60,38 +73,31 @@ function Hero() {
                 animate="visible"
                 className="grid md:grid-cols-2 gap-8 md:gap-12 mb-16"
             >
-                <motion.div variants={itemVariants} className="space-y-6">
+                    <motion.div variants={itemVariants} className="space-y-6">
                     <p className="text-lg text-dark-300 leading-relaxed">
-                        We kick-started operations on the 15th of August, 2010 with the goal of breaking all barriers 
-                        that traders and investors face in India in terms of cost, support, and technology. We named 
-                        the company Stocksy, representing our commitment to making stock trading accessible to everyone.
+                        We started Stocksy AI with a mission to make investing smarter, simpler, and more human. By blending advanced analytics, automation, and personalized AI insights, we empower traders and investors to make informed financial decisions — without the noise.
                     </p>
 
                     <p className="text-lg text-dark-300 leading-relaxed">
-                        Today, our disruptive pricing models and in-house technology have made us one of the biggest 
-                        stock brokers in India.
+                        Our technology-first approach has reimagined what’s possible in fintech. From real-time portfolio insights and sentiment tracking to AI-driven trade analysis, Stocksy AI brings professional-grade intelligence to every investor’s fingertips.
                     </p>
 
                     <p className="text-lg text-dark-300 leading-relaxed">
-                        Over 1.6+ crore clients place billions of orders every year through our powerful ecosystem of 
-                        investment platforms, contributing over 15% of all Indian retail trading volumes.
+                        Today, we’re not just another trading platform — we’re a movement towards intelligent, emotion-aware investing. With continuous innovation and transparent design, Stocksy AI is setting new benchmarks for the future of financial technology.
                     </p>
                 </motion.div>
 
                 <motion.div variants={itemVariants} className="space-y-6">
                     <p className="text-lg text-dark-300 leading-relaxed">
-                        In addition, we run a number of popular open online educational and community initiatives to 
-                        empower retail traders and investors.
+                        At Stocksy AI, we believe that great technology doesn’t just execute — it understands. Our adaptive AI models learn from every trade, trend, and emotion to provide smarter insights over time. 
                     </p>
 
                     <p className="text-lg text-dark-300 leading-relaxed">
-                        Our fintech fund and incubator has invested in several fintech startups with the goal of growing 
-                        the Indian capital markets.
+                        Stocksy AI enables retail investors to think like institutions — without needing a financial background. Our goal is simple: democratize access to intelligent investing and make data-driven decisions effortless for everyone.
                     </p>
 
                     <p className="text-lg text-dark-300 leading-relaxed">
-                        And yet, we are always up to something new every day. Catch up on the latest updates on our blog 
-                        or see what the media is saying about us or learn more about our business and product philosophies.
+                        Innovation doesn’t stop at automation. With emotion analysis, real-time reporting, and AI-powered financial advisors, Stocksy AI is leading the shift towards emotionally aware, predictive investing. 
                     </p>
                 </motion.div>
             </motion.div>
@@ -121,7 +127,7 @@ function Hero() {
                         className="text-center"
                     >
                         <motion.img
-                            src="/media/images/nithinKamath.jpg"
+                            src="/media/images/abhishekdubey.jpg"
                             alt="Founder"
                             className="w-48 h-48 md:w-64 md:h-64 rounded-full mx-auto mb-6 object-cover shadow-2xl"
                             whileHover={{ rotate: 5 }}
@@ -134,23 +140,22 @@ function Hero() {
                     <Card className="p-6 text-left">
                         <div className="space-y-4">
                             <p className="text-dark-300 leading-relaxed">
-                                Abhishek bootstrapped and founded Stocksy in 2010 to overcome the hurdles he faced 
-                                during his decade long stint as a trader. Today, Stocksy has changed the landscape 
-                                of the Indian broking industry.
+                                Abhishek founded Stocksy AI with a vision to bridge the gap between human intuition and machine intelligence in investing.
                             </p>
 
                             <p className="text-dark-300 leading-relaxed">
-                                He is a member of the SEBI Secondary Market Advisory Committee (SMAC) and the Market 
-                                Data Advisory Committee (MDAC).
+                                Full Stack MERN Developer | AI-Powered Innovator | Open Source Enthusiast
                             </p>
 
                             <div className="flex items-center space-x-4 pt-4">
                                 <span className="text-dark-400">Connect on</span>
-                                {socialLinks.map((social, index) => (
+                                {socialLinks.map((social) => (
                                     <motion.a
-                                        key={index}
+                                        key={social.label}
                                         href={social.href}
                                         aria-label={social.label}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
                                         whileHover={{ scale: 1.2, y: -2 }}
                                         whileTap={{ scale: 0.9 }}
                                         className="text-dark-400 hover:text-accent-400 transition-colors"
