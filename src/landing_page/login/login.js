@@ -88,21 +88,21 @@ const Login = () => {
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_80%,rgba(59,130,246,0.2),transparent_50%)]" />
       </div>
 
-      <div className="relative order-2 flex w-full items-center justify-center px-6 py-12 md:order-1 md:w-1/2 md:px-12 lg:px-16">
+      <div className="relative order-2 flex w-full items-center justify-start px-4 py-8 pl-10 md:order-1 md:w-1/2 md:px-6 lg:px-8">
         <div className="pointer-events-none absolute inset-y-0 right-[-1px] w-24 bg-gradient-to-r from-[#38235c]/90 via-[#38235c]/60 to-transparent md:w-32 lg:w-40" />
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="w-full max-w-md"
+          className="w-full max-w-lg"
         >
-          <Card className="relative overflow-hidden border border-white/10 bg-white/10 p-8 backdrop-blur-2xl shadow-[0_25px_60px_rgba(0,0,0,0.45)] md:p-10">
+          <Card className="relative overflow-hidden border border-white/10 bg-white/10 p-6 backdrop-blur-2xl shadow-[0_25px_60px_rgba(0,0,0,0.45)] md:p-8">
             <div className="absolute inset-0 bg-gradient-to-br from-white/10 via-transparent to-white/5 opacity-50" />
             <motion.div
               initial={{ opacity: 0, y: -20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
-              className="relative mb-8 text-center"
+              className="relative mb-6 text-center"
             >
               <p className="text-xs uppercase tracking-[0.25em] text-white/60">
                 Welcome Back to
@@ -115,7 +115,7 @@ const Login = () => {
               </p>
             </motion.div>
 
-            <form onSubmit={handleSubmit} className="relative space-y-6">
+            <form onSubmit={handleSubmit} className="relative space-y-5">
               <Input
                 label="Email"
                 type="email"
@@ -151,7 +151,7 @@ const Login = () => {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.4 }}
-              className="relative mt-8 text-center text-sm text-white/70"
+              className="relative mt-6 text-center text-sm text-white/70"
             >
               <p>
                 New to Stocksy AI?{" "}
